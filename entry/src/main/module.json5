@@ -8,6 +8,12 @@
       "wearable",
       "phone",
     ],
+    "requestPermissions": [
+      {
+        "name": "ohos.permission.VIBRATE",
+        "reason": "$string:vibrate_reason"
+      }
+    ],
 
     "deliveryWithInstall": true,
     "installationFree": false,

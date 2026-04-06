@@ -1,5 +1,6 @@
 import { AudioStatus } from '../../core/services/AudioService';
 import { AudioViewViewModel } from '../viewmodels/AudioViewViewModel';
+import { vibrator } from '@kit.SensorServiceKit';
 
 @Component
 export struct AudioView {
@@ -53,7 +54,12 @@ export struct AudioView {
               .height(40)
               .fillColor(Color.White)
               .margin({ right: 20 })
-              .onClick(() => {
+              .onClick(async () => {
+                try {
+                  await vibrator.startVibration({ type: 'time', duration: 50 }, { id: 0, usage: 'touch' });
+                } catch (error) {
+                  console.error('Vibrator error:', error);
+                }
                 this.audioVM.previousSong();
 
               });
@@ -64,6 +70,11 @@ export struct AudioView {
               .height(50)
               .fillColor(Color.White)
               .onClick(async () => {
+                try {
+                  await vibrator.startVibration({ type: 'time', duration: 50 }, { id: 0, usage: 'touch' });
+                } catch (error) {
+                  console.error('Vibrator error:', error);
+                }
                 if (this.audioVM.audioService.audioStatus !== AudioStatus.Playing) {
                   await this.audioVM.startAudio(this.audioVM.audioService.currentSong);
 
@@ -78,7 +89,12 @@ export struct AudioView {
               .height(40)
               .fillColor(Color.White)
               .margin({ left: 20 })
-              .onClick(() => {
+              .onClick(async () => {
+                try {
+                  await vibrator.startVibration({ type: 'time', duration: 50 }, { id: 0, usage: 'touch' });
+                } catch (error) {
+                  console.error('Vibrator error:', error);
+                }
                 this.audioVM.nextSong();
               });
           }
