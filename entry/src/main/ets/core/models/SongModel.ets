@@ -1,8 +1,9 @@
+@ObservedV2
 export class SongModel {
-  public songName: string;
-  public songAuthor: string;
-  public isFavorite: boolean;
-  public songPath: string;
+  @Trace public songName: string;
+  @Trace public songAuthor: string;
+  @Trace public isFavorite: boolean;
+  @Trace public songPath: string;
 
   constructor(songName: string, songAuthor: string, songPath: string, isFavorite: boolean = false) {
     this.songName = songName;

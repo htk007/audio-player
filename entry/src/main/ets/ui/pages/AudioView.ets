@@ -1,4 +1,5 @@
 import { AudioStatus } from '../../core/services/AudioService';
+import { HapticService } from '../../core/services/HapticService';
 import { AudioViewViewModel } from '../viewmodels/AudioViewViewModel';
 
 @Component
@@ -14,6 +15,17 @@ export struct AudioView {
     NavDestination() {
       Column() {
         Column() {
+          // Favorite Button
+          Image($r(this.audioVM.audioService.currentSong.isFavorite ? 'app.media.filled_fav' : 'app.media.fav'))
+            .width(48)
+            .height(48)
+            .fillColor(Color.White)
+            .margin({ bottom: 8 })
+            .onClick(() => {
+              HapticService.triggerVibration();
+              this.audioVM.toggleFavorite();
+            })
+
           //Author
           Text(this.audioVM.audioService.currentSong.songName)
             .id(`txtItem${this.audioVM.audioService.currentSong.songAuthor}`)
@@ -47,23 +59,26 @@ export struct AudioView {
 
 
         Column() {
+          // Fix Design Violations: Minimum 48vp touch targets
           Row() {
             Image($r('app.media.previous'))
-              .width(40)
-              .height(40)
+              .width(48)
+              .height(48)
               .fillColor(Color.White)
-              .margin({ right: 20 })
+              .margin({ right: 16 })
               .onClick(() => {
+                HapticService.triggerVibration();
                 this.audioVM.previousSong();
 
               });
 
             Image($r(this.audioVM.audioService.audioStatus === AudioStatus.Playing ? 'app.media.pause' :
               'app.media.start'))
-              .width(50)
-              .height(50)
+              .width(64)
+              .height(64)
               .fillColor(Color.White)
               .onClick(async () => {
+                HapticService.triggerVibration();
                 if (this.audioVM.audioService.audioStatus !== AudioStatus.Playing) {
                   await this.audioVM.startAudio(this.audioVM.audioService.currentSong);
 
@@ -74,11 +89,12 @@ export struct AudioView {
               });
 
             Image($r('app.media.next'))
-              .width(40)
-              .height(40)
+              .width(48)
+              .height(48)
               .fillColor(Color.White)
-              .margin({ left: 20 })
+              .margin({ left: 16 })
               .onClick(() => {
+                HapticService.triggerVibration();
                 this.audioVM.nextSong();
               });
           }

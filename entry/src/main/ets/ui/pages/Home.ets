@@ -1,6 +1,7 @@
 import { ArcList, ArcListItem, ArcListAttribute, ArcListItemAttribute } from '@kit.ArkUI';
 import { SongModel } from '../../core/models/SongModel';
 import { AudioService } from '../../core/services/AudioService';
+import { HapticService } from '../../core/services/HapticService';
 import { HomeViewModel } from '../viewmodels/HomeViewModel';
 import { AudioView } from './AudioView';
 
@@ -59,15 +60,17 @@ struct Home {
     ArcList({ initialIndex: 0 }) {
       LazyForEach(this.songListDataSource, (item: SongModel, index: number) => {
         ArcListItem() {
-          Button(item.songName) // Display the index (0, 1, 2)
+          // Fix Design Violations: Use dark theme, min 48vp touch target height, white text
+          Button(item.songName)
             .fontSize(16)
             .fontWeight(FontWeight.Bold)
-            .fontColor('#333333')
+            .fontColor(Color.White)
             .width('90%')
-            .height(40)
-            .backgroundColor(Color.Yellow)
-            .borderRadius(16)
+            .height(48)
+            .backgroundColor('#262626')
+            .borderRadius(24)
             .onClick(() => {
+              HapticService.triggerVibration();
               this.homeViewModel.audioService.currentSong = item;
               this.pathStack.pushPathByName('AudioView', null)
             })

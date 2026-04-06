@@ -25,6 +25,12 @@ export class AudioViewViewModel extends BaseViewModel {
     this.audioService.pause();
   }
 
+  toggleFavorite() {
+    if (this.audioService.currentSong) {
+      this.audioService.currentSong.isFavorite = !this.audioService.currentSong.isFavorite;
+    }
+  }
+
   nextSong() {
     const currentIndex = this.songList.indexOf(this.audioService.currentSong);
     if (currentIndex < this.songList.length - 1) {
