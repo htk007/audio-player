@@ -5,9 +5,12 @@ import { AudioViewViewModel } from '../viewmodels/AudioViewViewModel';
 export struct AudioView {
   audioVM = new AudioViewViewModel();
   @Consume('pathStack') pathStack: NavPathStack;
+  private currentVolume: number = 1.0;
 
   aboutToAppear(): void {
     this.audioVM.initVm();
+    // Default system volume to 1.0 or user setting
+    this.audioVM.setVolume(this.currentVolume);
   }
 
   build() {
@@ -93,7 +96,38 @@ export struct AudioView {
       .alignItems(HorizontalAlign.Center)
       .height('100%')
       .width('100%')
-      .backgroundColor(Color.Black);
+      .backgroundColor(Color.Black)
+      .gesture(
+        GestureGroup(GestureMode.Exclusive,
+          PanGesture({ direction: PanDirection.Horizontal })
+            .onActionEnd((event: GestureEvent) => {
+              if (event.offsetX > 50) {
+                // Swipe Right -> Previous Song
+                this.audioVM.previousSong();
+              } else if (event.offsetX < -50) {
+                // Swipe Left -> Next Song
+                this.audioVM.nextSong();
+              }
+            }),
+          PanGesture({ direction: PanDirection.Vertical })
+            .onActionUpdate((event: GestureEvent) => {
+              // Calculate volume delta based on vertical offset.
+              // Swipe up (negative offsetY) increases volume, swipe down (positive) decreases.
+              // We divide by 200 to scale the swipe distance to a [0.0, 1.0] volume range smoothly.
+              let delta = -event.offsetY / 200.0;
+              let newVolume = Math.min(Math.max(this.currentVolume + delta, 0.0), 1.0);
+
+              // Apply volume continuously during swipe
+              this.audioVM.setVolume(newVolume);
+            })
+            .onActionEnd((event: GestureEvent) => {
+              // Finalize volume adjustment and save it for the next gesture
+              let delta = -event.offsetY / 200.0;
+              this.currentVolume = Math.min(Math.max(this.currentVolume + delta, 0.0), 1.0);
+              this.audioVM.setVolume(this.currentVolume);
+            })
+        )
+      );
     }
     .hideTitleBar(true)
     .hideBackButton(true)

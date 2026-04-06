@@ -101,4 +101,12 @@ export class AudioService {
     this.audioStatus = AudioStatus.Released
     this.player?.reset();
   }
+
+  public setVolume(volume: number) {
+    if (this.player) {
+      // Limit volume to a [0.0, 1.0] range
+      const safeVolume = Math.min(Math.max(volume, 0.0), 1.0);
+      this.player.setVolume(safeVolume);
+    }
+  }
 }
